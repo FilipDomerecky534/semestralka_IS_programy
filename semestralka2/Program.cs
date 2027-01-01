@@ -25,7 +25,7 @@ static void PlayGame() // jedna celá hra
     int dmg = 15;
     int potions = 2;
 
-    Console.Clear();
+
     //lore hry
     WriteColor("Vesnici sužuje hladomor a její obyvatelé pomalu ztrácejí poslední naději. Staré legendy však vyprávějí o dávno zapomenutém pokladu ukrytém hluboko v dungeonu, ve 20. místnosti.\n" + "Říká se, že jeho bohatství by dokázalo zachránit celou vesnici. Nemáš už co ztratit. Popadneš svůj meč, překročíš práh dungeonu a vydáváš se vstříc neznámému nebezpečí.", ConsoleColor.Cyan);
 
@@ -33,16 +33,15 @@ static void PlayGame() // jedna celá hra
     {
         Console.WriteLine();
         Console.WriteLine($"--- Místnost {floor}/{floors} ---");
-        Console.WriteLine("Vidíš troje dveře. 1 = levé, 2 = střední, 3 = pravé");
+        Console.WriteLine("Vidíš troje dveře. 1 = levé, 2 = prostřední, 3 = pravé");
         int door = ReadNumber(1, 3);
 
         // náhodně určíme, za kterými dveřmi je bedna
         if (door == Random.Shared.Next(1, 4))
         {
             dmg += 10;
-            hp += 5;
             potions++;
-            WriteColor("Našel jsi bednu! +10 DMG, 5 HP a 1 lektvar.", ConsoleColor.Yellow);
+            WriteColor("Našel jsi bednu! +10 DMG a 1 lektvar.", ConsoleColor.Yellow);
         }
         else
         {
